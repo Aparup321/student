@@ -24,6 +24,11 @@ from src.config import (  # noqa: E402
     MODEL_FEATURES,
     MODELS_DIR,
     NUMERIC_FEATURES,
+    RISK_HIGH_MARKS,
+    RISK_HIGH_PROB,
+    RISK_MEDIUM_ATTENDANCE,
+    RISK_MEDIUM_MARKS,
+    RISK_MEDIUM_PROB,
 )
 from src.models import recommend_action  # noqa: E402
 from src.preprocessing import add_engineered_features  # noqa: E402
@@ -37,9 +42,13 @@ CATEGORY_ALIASES = {
 
 
 def risk_level_for(predicted_marks: float, fail_probability: float, attendance: float, threshold: float) -> str:
-    if fail_probability >= max(threshold, 0.40) or predicted_marks < 44:
+    if fail_probability >= max(threshold, RISK_HIGH_PROB) or predicted_marks < RISK_HIGH_MARKS:
         return "High"
-    if fail_probability >= 0.22 or predicted_marks < 55 or attendance < 60:
+    if (
+        fail_probability >= RISK_MEDIUM_PROB
+        or predicted_marks < RISK_MEDIUM_MARKS
+        or attendance < RISK_MEDIUM_ATTENDANCE
+    ):
         return "Medium"
     return "Low"
 

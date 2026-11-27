@@ -61,6 +61,11 @@ from .config import (
     MODELS_DIR,
     NUMERIC_FEATURES,
     RANDOM_STATE,
+    RISK_HIGH_MARKS,
+    RISK_HIGH_PROB,
+    RISK_MEDIUM_ATTENDANCE,
+    RISK_MEDIUM_MARKS,
+    RISK_MEDIUM_PROB,
     SEGMENT_FEATURES,
     TARGET_CLASSIFICATION,
     TARGET_REGRESSION,
@@ -758,11 +763,11 @@ def score_students(
     # attendance (a leading indicator that a model can smooth over).
     scored["risk_level"] = np.select(
         [
-            (scored["fail_probability"] >= max(threshold, 0.40))
-            | (scored["predicted_marks"] < 44),
-            (scored["fail_probability"] >= 0.22)
-            | (scored["predicted_marks"] < 55)
-            | (scored["attendance_pct"] < 60),
+            (scored["fail_probability"] >= max(threshold, RISK_HIGH_PROB))
+            | (scored["predicted_marks"] < RISK_HIGH_MARKS),
+            (scored["fail_probability"] >= RISK_MEDIUM_PROB)
+            | (scored["predicted_marks"] < RISK_MEDIUM_MARKS)
+            | (scored["attendance_pct"] < RISK_MEDIUM_ATTENDANCE),
         ],
         ["High", "Medium"],
         default="Low",
