@@ -4,20 +4,17 @@ Usage
 -----
     python run_pipeline.py                 # full run
     python run_pipeline.py --regenerate    # rebuild the raw dataset first
-    python run_pipeline.py --fast          # skip optional diagnostics
+    python run_pipeline.py --input path/to/students.csv
 """
 
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 import time
 from datetime import datetime
 from pathlib import Path
 
-import joblib
-import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
@@ -27,12 +24,10 @@ if str(ROOT) not in sys.path:
 from src import analysis, models, visualization  # noqa: E402
 from src.config import (  # noqa: E402
     CATEGORICAL_FEATURES,
-    CLEAN_DATA_FILE,
     CLUSTER_SEARCH_FILE,
     CV_RESULTS_FILE,
     FEATURE_IMPORTANCE_FILE,
     METRICS_DIR,
-    METRICS_FILE,
     MODEL_FEATURES,
     MODELS_DIR,
     NUMERIC_FEATURES,
@@ -48,7 +43,7 @@ from src.config import (  # noqa: E402
 from src.data_collection import generate_dataset, load_students_csv, save_raw  # noqa: E402
 from src.preprocessing import run_preprocessing, save_clean  # noqa: E402
 from src.report import build_report  # noqa: E402
-from src.utils import ensure_dirs, save_json, to_native  # noqa: E402
+from src.utils import ensure_dirs, save_json  # noqa: E402
 
 
 def banner(text: str) -> None:
@@ -304,7 +299,6 @@ def step_bundle_and_report(
         },
     }
     models.save_models(bundle)
-    joblib.dump(bundle, MODELS_DIR / "deployment_bundle.joblib")
 
     summary = {
         "generated_at": datetime.now().isoformat(timespec="seconds"),
@@ -342,7 +336,6 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Student performance & academic risk pipeline")
     parser.add_argument("--regenerate", action="store_true", help="rebuild the synthetic raw dataset")
     parser.add_argument("--input", type=str, default=None, help="path to a real institutional CSV")
-    parser.add_argument("--fast", action="store_true", help="skip permutation repeats and extra plots")
     args = parser.parse_args()
 
     started = time.time()
