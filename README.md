@@ -17,6 +17,7 @@ Markdown report and serves an interactive dashboard.
 | Cohort | 412 students after cleaning (from 432 raw records) |
 | Final-mark prediction | **R² = 0.87**, MAE = **3.5 marks**, RMSE = 4.4 |
 | Pass/Fail detection | **ROC-AUC = 0.97**, out-of-fold recall = **91%** at the tuned threshold |
+| Risk capture | **29 / 29** failing students flagged High or Medium; none missed in Low |
 | Risk levels | 41 High · 101 Medium · 270 Low |
 | Segments | 114 High Performing · 202 Average · 96 At-Risk |
 | Strongest factors | Internal assessment, previous marks, assignment performance, study hours, attendance, backlogs |
@@ -31,13 +32,16 @@ Markdown report and serves an interactive dashboard.
 
 ```bash
 # 1. install
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 
 # 2. run the full pipeline (data -> cleaning -> EDA -> models -> report)
 python run_pipeline.py --regenerate
 
 # 3. open the dashboard
 streamlit run app/streamlit_app.py
+
+# 4. optional: verify every artefact was produced
+python verify_project.py
 ```
 
 The pipeline finishes in about 20 seconds on a laptop and is deterministic
@@ -154,6 +158,7 @@ python predict.py --input examples/new_students.csv
 student/
 ├── run_pipeline.py            # one-command orchestration
 ├── predict.py                 # score new students with the saved bundle
+├── verify_project.py          # smoke test for all deliverables
 ├── requirements.txt
 ├── README.md
 ├── app/
@@ -164,6 +169,8 @@ student/
 ├── examples/
 │   └── new_students.csv       # demo batch for predict.py
 ├── models/                    # serialised model bundle
+├── notebooks/
+│   └── 01_project_walkthrough.ipynb   # guided analysis notebook
 ├── reports/
 │   ├── PROJECT_REPORT.md      # auto-generated report
 │   ├── figures/               # 21 PNG figures
