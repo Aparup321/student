@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from datetime import datetime
-from pathlib import Path
 
 import pandas as pd
 
@@ -12,17 +11,13 @@ from .config import (
     CV_FOLDS,
     PASS_MARK,
     REPORTS_DIR,
+    RISK_HIGH_MARKS,
+    RISK_HIGH_PROB,
+    RISK_MEDIUM_ATTENDANCE,
+    RISK_MEDIUM_MARKS,
+    RISK_MEDIUM_PROB,
     SECTION_NAME,
-    TARGET_REGRESSION,
 )
-
-
-def _fmt(value, digits: int = 2) -> str:
-    if isinstance(value, float):
-        return f"{value:.{digits}f}"
-    if value is None:
-        return "-"
-    return str(value)
 
 
 def md_table(frame: pd.DataFrame, columns: list[str] | None = None, copies: dict[str, str] | None = None) -> str:
@@ -75,6 +70,13 @@ def build_report(
     high_risk = int((scored["risk_level"] == "High").sum())
     medium_risk = int((scored["risk_level"] == "Medium").sum())
     low_risk = int((scored["risk_level"] == "Low").sum())
+    fails_total = int((scored["actual_status"] == "Fail").sum())
+    fails_flagged = int(
+        (
+            scored["risk_level"].isin(["High", "Medium"])
+            & (scored["actual_status"] == "Fail")
+        ).sum()
+    )
     top_drivers = eda_stats["correlations"][:5]
 
     risk_frame = (
@@ -183,10 +185,14 @@ def build_report(
     ]
 
     cluster_frame = cluster_search.copy()
-    cluster_frame["k"] = cluster_frame["k"].astype(int)
+    cluster_frame["k"] = cluster_frame["k"].astype(int).astype(str)
     cluster_frame.columns = ["k", "Inertia", "Silhouette", "Calinski-Harabasz", "Davies-Bouldin"]
 
-    cv_key = cv_frame[cv_frame["metric"].isin(["r2", "roc_auc", "f1", "mae", "rmse"])].copy()
+    cv_key = cv_frame[
+        cv_frame["metric"].isin(
+            ["r2", "roc_auc", "f1", "mae", "rmse", "recall", "precision", "accuracy"]
+        )
+    ].copy()
     cv_key["mean"] = cv_key["mean"].round(3)
     cv_key["std"] = cv_key["std"].round(3)
 
@@ -355,6 +361,9 @@ COLLECT  ->  PREPROCESS  ->  ANALYSE  ->  MODEL  ->  OPTIMISE  ->  SCORE  ->  DI
 5. Winsorise residual extremes with the IQR rule.
 6. Impute numeric gaps with the median and categorical gaps with the mode.
 7. Derive the pass/fail label.
+8. One-hot encode the categorical variables (`gender`, `family_support`, `internet_access`,
+   `part_time_job`) inside every model pipeline, so the same transformations are reused at
+   scoring time.
 
 ### 3.2 Feature engineering
 
@@ -386,7 +395,9 @@ during training or tuning.
 
 {_image("01_target_distribution.png", "Figure 1 — Distribution of final examination marks with the pass mark and section mean.")}
 
-{_image("03_correlation_heatmap.png", "Figure 2 — Correlation structure of the academic indicators.")}
+{_image("02_pass_fail_balance.png", "Figure 2 — Pass / fail split of the cleaned cohort.", "55%")}
+
+{_image("03_correlation_heatmap.png", "Figure 3 — Correlation structure of the academic indicators.")}
 
 ### 4.1 Which factors correlate with final marks?
 
@@ -397,13 +408,13 @@ positive drivers are **{', '.join(row['feature'].replace('_', ' ') for row in to
 the strongest negative driver is **backlog history**. Correlation is not causation, but these
 are the variables an intervention programme can monitor most cheaply.
 
-{_image("04_key_relationships.png", "Figure 3 — Attendance, study time, previous marks and internal assessment against final marks.")}
+{_image("04_key_relationships.png", "Figure 4 — Attendance, study time, previous marks and internal assessment against final marks.")}
 
-{_image("05_category_effects.png", "Figure 4 — Final marks by family support, internet access and part-time employment.")}
+{_image("05_category_effects.png", "Figure 5 — Final marks by family support, internet access and part-time employment.")}
 
-{_image("07_pairplot.png", "Figure 5 — Pairwise separation of passing and failing students.")}
+{_image("07_pairplot.png", "Figure 6 — Pairwise separation of passing and failing students.")}
 
-{_image("08_backlogs_effect.png", "Figure 6 — Mean final marks decline monotonically with each backlog.")}
+{_image("08_backlogs_effect.png", "Figure 7 — Mean final marks decline monotonically with each backlog.")}
 
 ### 4.2 Pass vs fail differences (Welch t-tests)
 
@@ -427,11 +438,11 @@ hold-out R² = **{reg['r2']:.3f}**, MAE = **{reg['mae']:.1f} marks**, RMSE = **{
 An average error of about {reg['mae']:.0f} marks is useful for ranking students into support
 bands, though it is not precise enough to replace an actual examination.
 
-{_image("10_predicted_vs_actual.png", "Figure 7 — Predicted versus actual final marks on the hold-out set.")}
+{_image("10_predicted_vs_actual.png", "Figure 8 — Predicted versus actual final marks on the hold-out set.")}
 
-{_image("11_residual_analysis.png", "Figure 8 — Residual diagnostics; the errors are approximately centred on zero.")}
+{_image("11_residual_analysis.png", "Figure 9 — Residual diagnostics; the errors are approximately centred on zero.")}
 
-{_image("15_learning_curve.png", "Figure 9 — Learning curve; validation performance has plateaued, so extra data would help only modestly.")}
+{_image("15_learning_curve.png", "Figure 10 — Learning curve; validation performance has plateaued, so extra data would help only modestly.")}
 
 ### 5.2 Pass / fail prediction (classification)
 
@@ -458,11 +469,11 @@ At the tuned threshold the model catches **{clf['confusion_matrix']['tp']} of
 **{clf['confusion_matrix']['fp']} false alarms** — an acceptable trade-off when the
 intervention is a low-cost mentoring conversation.
 
-{_image("12_confusion_matrix.png", "Figure 10 — Confusion matrix for the calibrated logistic regression.")}
+{_image("12_confusion_matrix.png", "Figure 11 — Confusion matrix for the calibrated logistic regression.")}
 
-{_image("13_roc_pr_curves.png", "Figure 11 — ROC and precision–recall curves; precision–recall is the more honest view under class imbalance.")}
+{_image("13_roc_pr_curves.png", "Figure 12 — ROC and precision–recall curves; precision–recall is the more honest view under class imbalance.")}
 
-{_image("21_probability_distribution.png", "Figure 12 — Distribution of predicted fail probabilities for actual passers and failers.")}
+{_image("21_probability_distribution.png", "Figure 13 — Distribution of predicted fail probabilities for actual passers and failers.")}
 
 ### 5.3 KNN benchmark and peer retrieval
 
@@ -486,13 +497,13 @@ Silhouette scores for k = 2–7 are shown below. k = 3 is retained because it de
 three intervention tiers the programme needs; the clusters remain distinct on attendance,
 study time, previous results and backlogs even though human behavioural data overlaps.
 
-{_image("16_cluster_search.png", "Figure 13 — Elbow and silhouette diagnostics for K-Means.")}
+{_image("16_cluster_search.png", "Figure 14 — Elbow and silhouette diagnostics for K-Means.")}
 
-{_image("17_segment_pca.png", "Figure 14 — Segments projected onto the first two principal components.")}
+{_image("17_segment_pca.png", "Figure 15 — Segments projected onto the first two principal components.")}
 
 {md_table(prof_frame)}
 
-{_image("18_segment_profiles.png", "Figure 15 — Average profile of each performance segment.")}
+{_image("18_segment_profiles.png", "Figure 16 — Average profile of each performance segment.")}
 
 ---
 
@@ -506,7 +517,7 @@ absorb credit from the underlying measurements.
 
 {md_table(coef_frame)}
 
-{_image("14_feature_importance.png", "Figure 16 — Permutation importance of the interpretable raw-feature model.")}
+{_image("14_feature_importance.png", "Figure 17 — Permutation importance of the interpretable raw-feature model.")}
 
 **Interpretation.**
 
@@ -524,7 +535,7 @@ absorb credit from the underlying measurements.
 - **Part-time employment** and **low family support** add modest risk; they matter for
   targeting support rather than for prediction alone.
 
-{_image("06_feature_distributions.png", "Figure 17 — Cleaned feature distributions.")}
+{_image("06_feature_distributions.png", "Figure 18 — Cleaned feature distributions.")}
 
 ---
 
@@ -536,19 +547,24 @@ stricter cut-offs for the High band so that mentors can triage their caseload.
 
 | Level | Rule |
 |---|---|
-| **High** | fail probability ≥ max({threshold:.2f}, 0.40) **or** predicted marks < 44 |
-| **Medium** | fail probability ≥ 0.22 **or** predicted marks < 55 **or** attendance < 60% |
+| **High** | fail probability ≥ max({threshold:.2f}, {RISK_HIGH_PROB:.2f}) **or** predicted marks < {RISK_HIGH_MARKS:.0f} |
+| **Medium** | fail probability ≥ {RISK_MEDIUM_PROB:.2f} **or** predicted marks < {RISK_MEDIUM_MARKS:.0f} **or** attendance < {RISK_MEDIUM_ATTENDANCE:.0f}% |
 | **Low** | none of the above |
 
 {md_table(risk_frame)}
 
-{_image("19_risk_distribution.png", "Figure 18 — Risk levels overall and within each performance segment.")}
+Across the full cohort, **{fails_flagged} of {fails_total} students who actually failed** fall
+inside the High or Medium band; the Low band contains no failures. The High band is deliberately
+small ({high_risk} students, {high_risk / total * 100:.0f}% of the section) so that mentors can
+prioritise the most urgent cases first.
+
+{_image("19_risk_distribution.png", "Figure 19 — Risk levels overall and within each performance segment.")}
 
 The risk map below shows the relationship between the two signals: risk rises steeply as
 predicted marks fall, and the calibrated probability adds urgency for students sitting just
 above the pass line.
 
-{_image("20_risk_scatter.png", "Figure 19 — Predicted marks versus calibrated fail probability, coloured by risk level.")}
+{_image("20_risk_scatter.png", "Figure 20 — Predicted marks versus calibrated fail probability, coloured by risk level.")}
 
 ### 7.1 Priority intervention list (top 12 high-risk students)
 
@@ -577,7 +593,7 @@ above the pass line.
 
 {md_table(cv_report)}
 
-{_image("09_model_comparison.png", "Figure 20 — Cross-validated and hold-out comparison of all model families.")}
+{_image("09_model_comparison.png", "Figure 21 — Cross-validated and hold-out comparison of all model families.")}
 
 ---
 
@@ -627,7 +643,7 @@ Deliverables produced by the pipeline:
 ## 11. Reproducing the project
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python run_pipeline.py --regenerate     # rebuild data and train everything
 streamlit run app/streamlit_app.py      # open the dashboard
 ```
