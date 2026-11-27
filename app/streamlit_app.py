@@ -30,8 +30,12 @@ from src.config import (  # noqa: E402
     METRICS_DIR,
     MODELS_DIR,
     PASS_MARK,
+    RISK_HIGH_MARKS,
+    RISK_HIGH_PROB,
+    RISK_MEDIUM_ATTENDANCE,
+    RISK_MEDIUM_MARKS,
+    RISK_MEDIUM_PROB,
     SECTION_NAME,
-    TARGET_REGRESSION,
 )
 from src.models import recommend_action  # noqa: E402
 from src.style import RISK_COLORS, SEGMENT_COLORS  # noqa: E402
@@ -144,9 +148,13 @@ def kpi(label: str, value: str, sub: str = "") -> None:
 
 
 def risk_level_for(predicted_marks: float, fail_probability: float, attendance: float, threshold: float) -> str:
-    if fail_probability >= max(threshold, 0.40) or predicted_marks < 44:
+    if fail_probability >= max(threshold, RISK_HIGH_PROB) or predicted_marks < RISK_HIGH_MARKS:
         return "High"
-    if fail_probability >= 0.22 or predicted_marks < 55 or attendance < 60:
+    if (
+        fail_probability >= RISK_MEDIUM_PROB
+        or predicted_marks < RISK_MEDIUM_MARKS
+        or attendance < RISK_MEDIUM_ATTENDANCE
+    ):
         return "Medium"
     return "Low"
 
@@ -891,7 +899,7 @@ def page_data() -> None:
 
     with tabs[2]:
         st.markdown(
-            """
+            f"""
 **Pipeline.** Raw export → duplicate removal → category normalisation → numeric parsing and
 range validation → IQR winsorising → median/mode imputation → feature engineering → stratified
 80/20 split → model tuning → 5-fold cross-validation → calibrated scoring → risk rules → dashboard.
@@ -905,8 +913,9 @@ range validation → IQR winsorising → median/mode imputation → feature engi
 - *KNN* benchmarks both tasks and retrieves each student's nearest academic peers.
 - *K-Means* (k = 2–7 evaluated) segments students; k = 3 is retained for three intervention tiers.
 
-**Risk levels.** High: fail probability ≥ max(threshold, 0.40) or predicted marks < 44.
-Medium: fail probability ≥ 0.22, predicted marks < 55, or attendance < 60%. Otherwise Low.
+**Risk levels.** High: fail probability ≥ max(threshold, {RISK_HIGH_PROB:.2f}) or predicted
+marks < {RISK_HIGH_MARKS:.0f}. Medium: fail probability ≥ {RISK_MEDIUM_PROB:.2f}, predicted marks
+< {RISK_MEDIUM_MARKS:.0f}, or attendance < {RISK_MEDIUM_ATTENDANCE:.0f}%. Otherwise Low.
 
 **Ethics.** Predictions are decision support, never automatic punishment. The data is synthetic
 and calibrated to a realistic section distribution; re-validate on real institutional data before
