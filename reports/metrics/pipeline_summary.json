@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-11-27T15:51:38",
+  "students_scored": 412,
+  "risk_counts": {
+    "Low": 270,
+    "Medium": 101,
+    "High": 41
+  },
+  "segment_counts": {
+    "Average": 202,
+    "High Performing": 114,
+    "At-Risk": 96
+  },
+  "regression": {
+    "r2": 0.8729,
+    "adjusted_r2": 0.8346,
+    "mae": 3.484,
+    "rmse": 4.386,
+    "mape_pct": 6.45,
+    "n_test": 83,
+    "model": "Ridge (tuned)",
+    "best_params": {
+      "model__alpha": 0.1
+    },
+    "cv_r2_mean": 0.8853,
+    "cv_r2_std": 0.0244,
+    "cv_mae_mean": 3.345,
+    "cv_rmse_mean": 4.306
+  },
+  "classification": {
+    "threshold": 0.227,
+    "accuracy": 0.9157,
+    "balanced_accuracy": 0.8777,
+    "precision_fail": 0.4545,
+    "recall_fail": 0.8333,
+    "f1_fail": 0.5882,
+    "roc_auc": 0.9654,
+    "brier": 0.0352,
+    "confusion_matrix": {
+      "tn": 71,
+      "fp": 6,
+      "fn": 1,
+      "tp": 5
+    },
+    "n_test": 83,
+    "actual_fail": 6,
+    "predicted_fail": 11,
+    "model": "Calibrated Logistic Regression",
+    "best_params": {
+      "model__C": 0.01,
+      "model__class_weight": null,
+      "model__penalty": "l2"
+    },
+    "cv_roc_auc_mean": 0.9848
+  },
+  "top_drivers": [
+    {
+      "feature": "internal_assessment",
+      "pearson_r": 0.792,
+      "p_value": 7.59e-90
+    },
+    {
+      "feature": "previous_marks",
+      "pearson_r": 0.789,
+      "p_value": 9.36e-89
+    },
+    {
+      "feature": "assignment_score",
+      "pearson_r": 0.754,
+      "p_value": 6.26e-77
+    },
+    {
+      "feature": "study_hours_per_week",
+      "pearson_r": 0.716,
+      "p_value": 5.08e-66
+    },
+    {
+      "feature": "class_participation",
+      "pearson_r": 0.669,
+      "p_value": 1.1e-54
+    }
+  ],
+  "data_quality": {
+    "rows_raw": 432,
+    "rows_clean": 412,
+    "duplicates_removed": 12,
+    "missing_imputed": 124,
+    "outliers_capped": 15
+  }
+}

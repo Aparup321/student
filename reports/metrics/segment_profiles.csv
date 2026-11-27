@@ -1,0 +1,4 @@
+segment,students,avg_attendance,avg_study_hours,avg_previous_marks,avg_internal,avg_engagement,avg_actual_marks,avg_predicted_marks,fail_rate,high_risk_share
+At-Risk,96,56.85,2.39,42.9,45.41,42.09,44.19,44.3,29.17,42.71
+Average,202,67.55,8.23,57.45,60.93,59.24,63.46,63.37,0.5,0.0
+High Performing,114,79.52,14.34,65.84,71.55,74.74,74.14,74.51,0.0,0.0

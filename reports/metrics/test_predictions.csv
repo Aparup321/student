@@ -1,0 +1,84 @@
+student_id,actual_marks,predicted_marks,actual_status,predicted_status,fail_probability,risk_level,segment
+S241220,66.7,68.48,Pass,Pass,0.0059,Low,Average
+S241275,77.5,80.77,Pass,Pass,0.0012,Low,High Performing
+S241286,73.9,72.13,Pass,Pass,0.001,Low,High Performing
+S241199,57.2,61.96,Pass,Pass,0.0237,Medium,Average
+S241342,56.2,62.92,Pass,Pass,0.0175,Medium,Average
+S241219,67.7,60.06,Pass,Pass,0.0223,Low,Average
+S241015,77.3,72.75,Pass,Pass,0.0037,Low,Average
+S241040,72.3,67.1,Pass,Pass,0.0138,Low,Average
+S241057,63.2,68.56,Pass,Pass,0.0046,Low,High Performing
+S241239,60.8,67.0,Pass,Pass,0.0113,Low,Average
+S241268,49.0,55.06,Pass,Pass,0.0932,Low,At-Risk
+S241130,55.6,57.76,Pass,Pass,0.0521,Medium,Average
+S241379,72.9,78.02,Pass,Pass,0.0006,Low,High Performing
+S241213,52.9,64.06,Pass,Pass,0.0155,Low,Average
+S241345,64.0,68.69,Pass,Pass,0.0071,Low,Average
+S241151,55.3,61.13,Pass,Pass,0.0253,Medium,Average
+S241206,73.0,72.18,Pass,Pass,0.0025,Low,High Performing
+S241377,54.7,55.49,Pass,Pass,0.0367,Low,Average
+S241174,65.4,68.82,Pass,Pass,0.0053,Low,High Performing
+S241050,56.3,56.07,Pass,Pass,0.0643,Medium,Average
+S241012,53.8,47.37,Pass,Fail,0.3125,Medium,At-Risk
+S241136,42.6,39.71,Pass,Fail,0.3497,High,At-Risk
+S241140,42.7,40.38,Pass,Fail,0.292,High,At-Risk
+S241053,65.6,57.83,Pass,Pass,0.034,Medium,Average
+S241354,64.9,63.22,Pass,Pass,0.0142,Low,Average
+S241392,41.5,50.79,Pass,Pass,0.1072,Medium,Average
+S241051,49.2,44.39,Pass,Pass,0.1893,Medium,At-Risk
+S241070,63.1,67.17,Pass,Pass,0.0081,Low,Average
+S241409,46.0,47.47,Pass,Pass,0.1841,Medium,At-Risk
+S241096,50.9,50.12,Pass,Pass,0.1301,Medium,At-Risk
+S241306,44.7,43.72,Pass,Fail,0.244,High,At-Risk
+S241217,45.0,44.34,Pass,Pass,0.2123,Medium,At-Risk
+S241394,46.3,49.42,Pass,Pass,0.1456,Medium,At-Risk
+S241052,47.9,53.07,Pass,Pass,0.0683,Medium,Average
+S241037,44.6,44.6,Pass,Fail,0.256,Medium,At-Risk
+S241098,59.7,61.51,Pass,Pass,0.0234,Low,Average
+S241350,65.7,58.05,Pass,Pass,0.0419,Low,Average
+S241332,68.6,70.46,Pass,Pass,0.0059,Low,Average
+S241353,56.9,56.12,Pass,Pass,0.0368,Low,Average
+S241127,55.2,50.43,Pass,Pass,0.1559,Medium,At-Risk
+S241291,74.7,73.71,Pass,Pass,0.0016,Low,High Performing
+S241034,69.3,68.22,Pass,Pass,0.0021,Low,High Performing
+S241207,37.9,36.66,Fail,Fail,0.459,High,At-Risk
+S241194,63.2,65.2,Pass,Pass,0.0206,Medium,Average
+S241283,61.3,62.33,Pass,Pass,0.0186,Low,Average
+S241247,63.2,65.41,Pass,Pass,0.0133,Low,Average
+S241303,82.1,81.59,Pass,Pass,0.0008,Low,High Performing
+S241133,62.6,62.03,Pass,Pass,0.025,Low,Average
+S241074,62.1,63.12,Pass,Pass,0.0089,Low,Average
+S241365,75.8,71.47,Pass,Pass,0.0042,Low,High Performing
+S241016,57.7,58.67,Pass,Pass,0.0342,Low,Average
+S241108,69.3,71.46,Pass,Pass,0.0033,Low,High Performing
+S241226,63.9,69.28,Pass,Pass,0.0055,Medium,Average
+S241173,75.5,77.86,Pass,Pass,0.0012,Low,High Performing
+S241415,49.0,50.74,Pass,Pass,0.14,Medium,At-Risk
+S241411,73.4,73.22,Pass,Pass,0.0037,Low,High Performing
+S241209,31.7,42.36,Fail,Fail,0.327,High,At-Risk
+S241149,69.2,68.34,Pass,Pass,0.008,Low,Average
+S241391,42.9,48.25,Pass,Pass,0.1664,Medium,At-Risk
+S241120,77.0,76.43,Pass,Pass,0.0026,Low,High Performing
+S241369,62.2,58.11,Pass,Pass,0.0198,Low,Average
+S241020,67.4,62.54,Pass,Pass,0.0134,Low,Average
+S241073,62.9,55.7,Pass,Pass,0.0683,Low,Average
+S241367,72.6,76.1,Pass,Pass,0.0006,Low,High Performing
+S241304,64.8,57.66,Pass,Pass,0.0347,Low,Average
+S241274,67.4,70.33,Pass,Pass,0.0061,Low,High Performing
+S241335,26.8,34.74,Fail,Fail,0.6668,High,At-Risk
+S241002,71.5,72.05,Pass,Pass,0.0056,Low,Average
+S241228,61.1,60.25,Pass,Pass,0.0186,Low,Average
+S241301,64.8,67.29,Pass,Pass,0.0072,Low,High Performing
+S241028,52.2,55.51,Pass,Pass,0.0956,Low,Average
+S241402,73.2,68.33,Pass,Pass,0.0048,Low,High Performing
+S241024,73.4,71.51,Pass,Pass,0.0022,Low,High Performing
+S241146,69.7,69.7,Pass,Pass,0.0064,Low,Average
+S241035,49.9,44.13,Pass,Fail,0.2392,Medium,At-Risk
+S241126,37.9,36.68,Fail,Fail,0.4147,High,At-Risk
+S241302,39.0,33.81,Fail,Fail,0.6229,High,At-Risk
+S241417,39.8,49.35,Fail,Pass,0.1051,Medium,Average
+S241110,83.7,79.58,Pass,Pass,0.0002,Low,High Performing
+S241072,75.4,77.94,Pass,Pass,0.0006,Low,High Performing
+S241092,74.8,75.34,Pass,Pass,0.0009,Low,High Performing
+S241192,57.1,51.54,Pass,Pass,0.0664,Medium,Average
+S241410,64.5,62.54,Pass,Pass,0.0221,Low,Average

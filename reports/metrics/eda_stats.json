@@ -1,0 +1,258 @@
+{
+  "correlations": [
+    {
+      "feature": "internal_assessment",
+      "pearson_r": 0.792,
+      "pearson_p": 7.59e-90,
+      "spearman_r": 0.757,
+      "spearman_p": 1.1e-77,
+      "significant_5pct": true
+    },
+    {
+      "feature": "previous_marks",
+      "pearson_r": 0.789,
+      "pearson_p": 9.36e-89,
+      "spearman_r": 0.771,
+      "spearman_p": 1.68e-82,
+      "significant_5pct": true
+    },
+    {
+      "feature": "assignment_score",
+      "pearson_r": 0.754,
+      "pearson_p": 6.26e-77,
+      "spearman_r": 0.752,
+      "spearman_p": 2.7e-76,
+      "significant_5pct": true
+    },
+    {
+      "feature": "study_hours_per_week",
+      "pearson_r": 0.716,
+      "pearson_p": 5.08e-66,
+      "spearman_r": 0.725,
+      "spearman_p": 1.66e-68,
+      "significant_5pct": true
+    },
+    {
+      "feature": "class_participation",
+      "pearson_r": 0.669,
+      "pearson_p": 1.1e-54,
+      "spearman_r": 0.636,
+      "spearman_p": 4.33e-48,
+      "significant_5pct": true
+    },
+    {
+      "feature": "attendance_pct",
+      "pearson_r": 0.624,
+      "pearson_p": 6.89e-46,
+      "spearman_r": 0.604,
+      "spearman_p": 2.12e-42,
+      "significant_5pct": true
+    },
+    {
+      "feature": "past_backlogs",
+      "pearson_r": -0.556,
+      "pearson_p": 7.3e-35,
+      "spearman_r": -0.56,
+      "spearman_p": 2.3e-35,
+      "significant_5pct": true
+    }
+  ],
+  "pass_vs_fail_tests": [
+    {
+      "feature": "attendance_pct",
+      "pass_mean": 69.44,
+      "fail_mean": 54.28,
+      "difference": 15.15,
+      "t_statistic": 8.045,
+      "p_value": 2.35e-09,
+      "significant_5pct": true
+    },
+    {
+      "feature": "study_hours_per_week",
+      "pass_mean": 9.09,
+      "fail_mean": 1.52,
+      "difference": 7.57,
+      "t_statistic": 16.645,
+      "p_value": 2.47e-25,
+      "significant_5pct": true
+    },
+    {
+      "feature": "previous_marks",
+      "pass_mean": 57.81,
+      "fail_mean": 37.47,
+      "difference": 20.34,
+      "t_statistic": 10.546,
+      "p_value": 4.21e-12,
+      "significant_5pct": true
+    },
+    {
+      "feature": "assignment_score",
+      "pass_mean": 63.1,
+      "fail_mean": 42.63,
+      "difference": 20.47,
+      "t_statistic": 12.833,
+      "p_value": 1.27e-15,
+      "significant_5pct": true
+    },
+    {
+      "feature": "internal_assessment",
+      "pass_mean": 61.96,
+      "fail_mean": 37.75,
+      "difference": 24.21,
+      "t_statistic": 12.747,
+      "p_value": 1.7e-14,
+      "significant_5pct": true
+    },
+    {
+      "feature": "class_participation",
+      "pass_mean": 5.89,
+      "fail_mean": 2.72,
+      "difference": 3.16,
+      "t_statistic": 8.988,
+      "p_value": 2.81e-10,
+      "significant_5pct": true
+    },
+    {
+      "feature": "past_backlogs",
+      "pass_mean": 0.7,
+      "fail_mean": 1.97,
+      "difference": -1.27,
+      "t_statistic": -5.658,
+      "p_value": 3.46e-06,
+      "significant_5pct": true
+    }
+  ],
+  "category_tests": [
+    {
+      "variable": "family_support",
+      "test": "one-way ANOVA",
+      "f_statistic": 44.392,
+      "p_value": 3.57e-18,
+      "significant_5pct": true,
+      "group_means": {
+        "High": 69.06,
+        "Low": 55.12,
+        "Medium": 61.11
+      }
+    },
+    {
+      "variable": "internet_access",
+      "test": "one-way ANOVA",
+      "f_statistic": 0.242,
+      "p_value": 0.623,
+      "significant_5pct": false,
+      "group_means": {
+        "No": 63.0,
+        "Yes": 61.83
+      }
+    },
+    {
+      "variable": "part_time_job",
+      "test": "one-way ANOVA",
+      "f_statistic": 0.025,
+      "p_value": 0.875,
+      "significant_5pct": false,
+      "group_means": {
+        "No": 61.97,
+        "Yes": 61.69
+      }
+    },
+    {
+      "variable": "gender",
+      "test": "one-way ANOVA",
+      "f_statistic": 1.168,
+      "p_value": 0.312,
+      "significant_5pct": false,
+      "group_means": {
+        "Female": 62.74,
+        "Male": 61.42,
+        "Other": 58.7
+      }
+    }
+  ],
+  "descriptive": {
+    "attendance_pct": {
+      "mean": 68.37,
+      "std": 11.6,
+      "min": 39.26,
+      "median": 68.35,
+      "max": 97.56
+    },
+    "study_hours_per_week": {
+      "mean": 8.56,
+      "std": 5.5,
+      "min": 0.5,
+      "median": 8.4,
+      "max": 24.4
+    },
+    "previous_marks": {
+      "mean": 56.38,
+      "std": 11.77,
+      "min": 20.2,
+      "median": 57.8,
+      "max": 90.4
+    },
+    "assignment_score": {
+      "mean": 61.66,
+      "std": 13.16,
+      "min": 25.9,
+      "median": 61.3,
+      "max": 97.4
+    },
+    "internal_assessment": {
+      "mean": 60.25,
+      "std": 12.78,
+      "min": 22.4,
+      "median": 61.2,
+      "max": 99.3
+    },
+    "class_participation": {
+      "mean": 5.66,
+      "std": 1.95,
+      "min": 1.0,
+      "median": 6.0,
+      "max": 10.0
+    },
+    "past_backlogs": {
+      "mean": 0.79,
+      "std": 0.96,
+      "min": 0.0,
+      "median": 1.0,
+      "max": 5.0
+    },
+    "final_exam_marks": {
+      "mean": 61.92,
+      "std": 13.09,
+      "min": 22.0,
+      "median": 64.4,
+      "max": 94.6
+    }
+  },
+  "top_factors": [
+    {
+      "feature": "internal_assessment",
+      "pearson_r": 0.792,
+      "p_value": 7.59e-90
+    },
+    {
+      "feature": "previous_marks",
+      "pearson_r": 0.789,
+      "p_value": 9.36e-89
+    },
+    {
+      "feature": "assignment_score",
+      "pearson_r": 0.754,
+      "p_value": 6.26e-77
+    },
+    {
+      "feature": "study_hours_per_week",
+      "pearson_r": 0.716,
+      "p_value": 5.08e-66
+    },
+    {
+      "feature": "class_participation",
+      "pearson_r": 0.669,
+      "p_value": 1.1e-54
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "generated_at": "2026-11-27T15:51:35",
+  "regression": {
+    "r2": 0.8729,
+    "adjusted_r2": 0.8346,
+    "mae": 3.484,
+    "rmse": 4.386,
+    "mape_pct": 6.45,
+    "n_test": 83,
+    "model": "Ridge (tuned)",
+    "best_params": {
+      "model__alpha": 0.1
+    },
+    "cv_r2_mean": 0.8853,
+    "cv_r2_std": 0.0244,
+    "cv_mae_mean": 3.345,
+    "cv_rmse_mean": 4.306
+  },
+  "regression_comparison": [
+    {
+      "model": "LinearRegression",
+      "cv_r2": 0.885,
+      "test_r2": 0.8724,
+      "test_mae": 3.491,
+      "test_rmse": 4.394,
+      "best_params": {}
+    },
+    {
+      "model": "Ridge (tuned)",
+      "cv_r2": 0.8853,
+      "test_r2": 0.8729,
+      "test_mae": 3.484,
+      "test_rmse": 4.386,
+      "best_params": {
+        "model__alpha": 0.1
+      }
+    },
+    {
+      "model": "Polynomial Ridge (deg 2)",
+      "cv_r2": 0.8734,
+      "test_r2": 0.8404,
+      "test_mae": 3.816,
+      "test_rmse": 4.915,
+      "best_params": {
+        "model__alpha": 100.0
+      }
+    }
+  ],
+  "regression_learning_curve": {
+    "train_sizes": [
+      52,
+      94,
+      136,
+      178,
+      220,
+      263
+    ],
+    "train_mean": [
+      0.9274829306702452,
+      0.9168588086987448,
+      0.9172395605049525,
+      0.9181223658705477,
+      0.9159107329199427,
+      0.9076934237360165
+    ],
+    "train_std": [
+      0.005906890067276273,
+      0.00867135967617738,
+      0.008566110708892216,
+      0.004908216432307255,
+      0.00402616271975953,
+      0.007098877810213431
+    ],
+    "val_mean": [
+      0.8577794935162419,
+      0.8719151057268519,
+      0.8753785472520137,
+      0.8795379386482726,
+      0.8821627423496171,
+      0.8851848038112129
+    ],
+    "val_std": [
+      0.018125121500667533,
+      0.029738426248581397,
+      0.03073361124710666,
+      0.027788562529701608,
+      0.02651183740668161,
+      0.024276524496840257
+    ]
+  },
+  "factor_model": {
+    "r2": 0.8744,
+    "adjusted_r2": 0.8507,
+    "mae": 3.425,
+    "rmse": 4.361,
+    "mape_pct": 6.34,
+    "n_test": 83,
+    "cv_r2_mean": 0.8816,
+    "cv_r2_std": 0.0241,
+    "cv_mae_mean": 3.408,
+    "model": "OLS on raw measured features"
+  },
+  "classification": {
+    "threshold": 0.227,
+    "accuracy": 0.9157,
+    "balanced_accuracy": 0.8777,
+    "precision_fail": 0.4545,
+    "recall_fail": 0.8333,
+    "f1_fail": 0.5882,
+    "roc_auc": 0.9654,
+    "brier": 0.0352,
+    "confusion_matrix": {
+      "tn": 71,
+      "fp": 6,
+      "fn": 1,
+      "tp": 5
+    },
+    "n_test": 83,
+    "actual_fail": 6,
+    "predicted_fail": 11,
+    "model": "Calibrated Logistic Regression",
+    "best_params": {
+      "model__C": 0.01,
+      "model__class_weight": null,
+      "model__penalty": "l2"
+    },
+    "cv_roc_auc_mean": 0.9848
+  },
+  "classification_cv": {
+    "threshold": 0.227,
+    "accuracy": 0.9453,
+    "balanced_accuracy": 0.9304,
+    "precision_fail": 0.5676,
+    "recall_fail": 0.913,
+    "f1_fail": 0.7,
+    "roc_auc": 0.9848,
+    "brier": 0.0301,
+    "confusion_matrix": {
+      "tn": 290,
+      "fp": 16,
+      "fn": 2,
+      "tp": 21
+    },
+    "n_test": 329,
+    "actual_fail": 23,
+    "predicted_fail": 37
+  },
+  "classification_pr_curve": [
+    {
+      "threshold": 0.0,
+      "precision": 0.07,
+      "recall": 1.0,
+      "f1": 0.131,
+      "f2": 0.273
+    },
+    {
+      "threshold": 0.001,
+      "precision": 0.075,
+      "recall": 1.0,
+      "f1": 0.139,
+      "f2": 0.287
+    },
+    {
+      "threshold": 0.003,
+      "precision": 0.08,
+      "recall": 1.0,
+      "f1": 0.148,
+      "f2": 0.303
+    },
+    {
+      "threshold": 0.005,
+      "precision": 0.086,
+      "recall": 1.0,
+      "f1": 0.159,
+      "f2": 0.321
+    },
+    {
+      "threshold": 0.007,
+      "precision": 0.094,
+      "recall": 1.0,
+      "f1": 0.172,
+      "f2": 0.341
+    },
+    {
+      "threshold": 0.008,
+      "precision": 0.103,
+      "recall": 1.0,
+      "f1": 0.186,
+      "f2": 0.364
+    },
+    {
+      "threshold": 0.011,
+      "precision": 0.113,
+      "recall": 1.0,
+      "f1": 0.204,
+      "f2": 0.39
+    },
+    {
+      "threshold": 0.014,
+      "precision": 0.126,
+      "recall": 1.0,
+      "f1": 0.224,
+      "f2": 0.42
+    },
+    {
+      "threshold": 0.018,
+      "precision": 0.143,
+      "recall": 1.0,
+      "f1": 0.25,
+      "f2": 0.455
+    },
+    {
+      "threshold": 0.027,
+      "precision": 0.164,
+      "recall": 1.0,
+      "f1": 0.282,
+      "f2": 0.496
+    },
+    {
+      "threshold": 0.035,
+      "precision": 0.193,
+      "recall": 1.0,
+      "f1": 0.324,
+      "f2": 0.545
+    },
+    {
+      "threshold": 0.05,
+      "precision": 0.235,
+      "recall": 1.0,
+      "f1": 0.38,
+      "f2": 0.605
+    },
+    {
+      "threshold": 0.079,
+      "precision": 0.299,
+      "recall": 1.0,
+      "f1": 0.46,
+      "f2": 0.68
+    },
+    {
+      "threshold": 0.122,
+      "precision": 0.411,
+      "recall": 1.0,
+      "f1": 0.582,
+      "f2": 0.777
+    },
+    {
+      "threshold": 0.234,
+      "precision": 0.571,
+      "recall": 0.87,
+      "f1": 0.69,
+      "f2": 0.787
+    },
+    {
+      "threshold": 0.457,
+      "precision": 0.929,
+      "recall": 0.565,
+      "f1": 0.703,
+      "f2": 0.613
+    }
+  ],
+  "knn_regression": {
+    "r2": 0.8538,
+    "adjusted_r2": 0.8097,
+    "mae": 3.821,
+    "rmse": 4.704,
+    "mape_pct": 6.98,
+    "n_test": 83,
+    "model": "KNN Regressor",
+    "best_params": {
+      "model__n_neighbors": 15,
+      "model__p": 2,
+      "model__weights": "distance"
+    }
+  },
+  "knn_classification": {
+    "threshold": 0.5,
+    "accuracy": 0.9157,
+    "balanced_accuracy": 0.6472,
+    "precision_fail": 0.4,
+    "recall_fail": 0.3333,
+    "f1_fail": 0.3636,
+    "roc_auc": 0.7143,
+    "brier": 0.0696,
+    "confusion_matrix": {
+      "tn": 74,
+      "fp": 3,
+      "fn": 4,
+      "tp": 2
+    },
+    "n_test": 83,
+    "actual_fail": 6,
+    "predicted_fail": 5,
+    "model": "KNN Classifier",
+    "best_params": {
+      "model__n_neighbors": 3,
+      "model__p": 1,
+      "model__weights": "uniform"
+    }
+  },
+  "kmeans": {
+    "n_clusters": 3,
+    "silhouette": 0.2429,
+    "calinski_harabasz": 186.61,
+    "davies_bouldin": 1.3052,
+    "cluster_means": {
+      "0": 74.39,
+      "1": 44.18,
+      "2": 64.04
+    },
+    "label_map": {
+      "1": "At-Risk",
+      "2": "Average",
+      "0": "High Performing"
+    },
+    "chosen_k": 3,
+    "search_justification": "Silhouette scores for k=2..7 are reported. k=3 is retained because the intervention programme needs three actionable tiers and the three clusters remain distinct on attendance, study time, prior results and backlogs.",
+    "features": [
+      "attendance_pct",
+      "study_hours_per_week",
+      "previous_marks",
+      "internal_assessment",
+      "past_backlogs",
+      "engagement_score"
+    ]
+  },
+  "threshold": 0.2270389774571157
+}

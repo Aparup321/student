@@ -1,0 +1,7 @@
+student_id,name,predicted_final_marks,fail_probability,predicted_status,risk_level,segment,primary_risk_factor,recommended_action
+S259002,Arjun Patel,37.3,0.43,Fail,High,At-Risk,Backlog history,Enrol in backlog clearance tutorials and set a weekly catch-up plan with the mentor.
+S259005,Ananya Das,53.2,0.083,Pass,Medium,Average,Low attendance,"Attendance recovery plan: counsellor call home, daily check-in and make-up sessions."
+S259003,Sneha Iyer,64.3,0.014,Pass,Low,Average,No major risk factor,Maintain current routine; continue monthly progress review.
+S259006,Rohan Verma,73.0,0.003,Pass,Low,High Performing,No major risk factor,Maintain current routine; continue monthly progress review.
+S259001,Riya Menon,81.3,0.001,Pass,Low,High Performing,No major risk factor,Maintain current routine; continue monthly progress review.
+S259004,Kabir Sharma,88.8,0.0,Pass,Low,High Performing,No major risk factor,Maintain current routine; continue monthly progress review.

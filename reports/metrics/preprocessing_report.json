@@ -1,0 +1,39 @@
+{
+  "rows_raw": 432,
+  "columns_raw": 16,
+  "duplicates_removed": 12,
+  "invalid_values": {
+    "attendance_pct__out_of_range": 2,
+    "study_hours_per_week__out_of_range": 1,
+    "previous_marks__out_of_range": 1,
+    "assignment_score__out_of_range": 1
+  },
+  "outliers_capped": {
+    "extracurricular_hours": 2,
+    "sleep_hours": 4,
+    "attendance_pct": 9
+  },
+  "imputed": {
+    "attendance_pct": 20,
+    "study_hours_per_week": 15,
+    "previous_marks": 13,
+    "assignment_score": 21,
+    "internal_assessment": 16,
+    "class_participation": 10,
+    "sleep_hours": 11,
+    "family_support": 10,
+    "internet_access": 8
+  },
+  "rows_without_target_removed": 8,
+  "rows_clean": 412,
+  "columns_clean": 23,
+  "missing_remaining": 0,
+  "fail_count": 29,
+  "pass_count": 383,
+  "target_mean": 61.92,
+  "target_std": 13.09,
+  "class_balance": {
+    "pass_pct": 92.96,
+    "fail_pct": 7.04
+  }
+}

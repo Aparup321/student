@@ -1,0 +1,7 @@
+student_id,name,gender,attendance_pct,study_hours_per_week,previous_marks,assignment_score,internal_assessment,class_participation,extracurricular_hours,sleep_hours,family_support,internet_access,part_time_job,past_backlogs
+S259001,Riya Menon,Female,88,14,74,78,76,8,3,7.5,High,Yes,No,0
+S259002,Arjun Patel,Male,54,3,44,41,38,3,6,6,Low,Yes,Yes,2
+S259003,Sneha Iyer,Female,72,9,61,64,60,6,4,7,Medium,Yes,No,1
+S259004,Kabir Sharma,Male,93,18,82,86,84,9,2,7,High,Yes,No,0
+S259005,Ananya Das,Female,65,6,53,55,49,4,8,6.5,Low,No,No,1
+S259006,Rohan Verma,Male,78,11,68,70,66,7,5,7,Medium,Yes,Yes,0
